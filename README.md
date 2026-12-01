@@ -3,26 +3,47 @@
 Measures whether the **geographic location of an MCP client** changes what remote MCP search tools return.
 The same frozen set of servers, tools and queries is called from two vantage points (Sweden and USA) and the raw responses are compared afterwards.
 
-## What you need to do (USA side)
+## How to run it (for every collaborator)
 
-Requirements: macOS or Linux, Python 3.9 or newer (standard library only, nothing to install), about 10 GB free disk, a normal internet connection from your real location (**no VPN**).
+Requirements: macOS or Linux, Python 3.9 or newer (standard library only, nothing to install), about 10 GB free disk per round, and a normal internet connection from your real location.
 
 ```bash
+git clone https://github.com/pooryousefshahrooz/mcp-geo-search-experiment.git
 cd mcp-geo-search-experiment
-bash run.sh USA
+
+cp location.conf.example location.conf     # 1. create your config
+nano location.conf                         # 2. set LOCATION, COUNTRY, CITY, NETWORK_TYPE
+bash run.sh                                # 3. run
 ```
 
-- Keep the laptop **plugged in, awake and the lid open** for the whole run (about 2 to 2.5 hours per round). `run.sh` uses `caffeinate` on macOS, but a closed lid still interrupts the run.
-- First a verification and a smoke test run (1 to 2 minutes). If the smoke test fails, nothing is started and the error is printed.
-- Then one measurement round runs: 4 repeats over all servers, about 1.1 million tool calls, about 1.6 GB of output.
-- To run several rounds, add `--deadline <UTC time>` to the `scheduler.py` line in `run.sh`, for example `--deadline 2026-12-02T07:00:00+00:00`. Rounds start on a fixed 30-minute UTC grid; a round that overruns skips to the next slot.
-- You can stop with Ctrl-C. Output already written is kept; an interrupted round is marked `INCOMPLETE_*`.
+`location.conf` is git-ignored, so your settings never conflict with `git pull`.
 
-When it finishes, send back the results folder:
+| Setting | Meaning |
+|---|---|
+| `LOCATION` | **Required.** Becomes the results folder: `results/<LOCATION>/`. Letters, digits, `_`, `-`. Example: `USA_NewYork`, `Sweden_Stockholm`. |
+| `COUNTRY`, `CITY` | Where you physically are (for example `US`, `New York`). Stored with your results. |
+| `NETWORK_TYPE` | `home`, `university`, `mobile`, `cloud` or `vpn`. Use a VPN only if the VPN exit is the location you want to measure. |
+| `ROUNDS` | Number of rounds to run (default 1). One round is 4 repeats of everything. |
+| `START_AT_UTC` | Optional. Start at the first 30-minute UTC slot at or after this time (for example `2026-12-05T10:00:00Z`). Collaborators who use the same value run in sync, so their rounds can be paired. |
+| `NOTES` | Optional free text stored with your results. |
+
+You can also skip the file for a quick run: `bash run.sh USA_Boston` uses that location name and the other values from `location.conf` (if present).
+
+While it runs:
+- A round takes about 2 to 2.5 hours and about 1.6 GB.
+- Keep the computer plugged in, awake and the lid open. `run.sh` uses `caffeinate` on macOS, but a closed lid still interrupts the run, and that round should then be discarded.
+- First a verification and a smoke test run (1 to 2 minutes). If the smoke test fails, nothing is started and the error is printed.
+- Ctrl-C stops the run. A round that did not finish has no `COMPLETE` file. Do not use such a round.
+
+## Sharing your results
+
+Results are large, so they are not committed to git. When finished:
 
 ```bash
-zip -r USA_results.zip results/USA
+zip -r results_<LOCATION>.zip results/<LOCATION>
 ```
+
+Send the zip to the project owner. Include only round folders that contain a `COMPLETE` file.
 
 ## What it does
 
@@ -46,7 +67,8 @@ zip -r USA_results.zip results/USA
 ## Output layout
 
 ```
-results/USA/
+results/<LOCATION>/
+  location_info.json     your location.conf settings + python/platform
   scheduler.log
   <UTC slot, e.g. 20261202T100000Z>/
     meta.json            run metadata (host, python, settings, start/finish)

@@ -1,0 +1,24 @@
+# Copy this file to  location.conf  and edit it:   cp location.conf.example location.conf
+# Then run:  bash run.sh
+# Results are stored under results/<LOCATION>/
+
+# REQUIRED. Becomes the results folder name. Letters, digits, _ or - only. Examples: USA_NewYork, Sweden_Stockholm, Germany_Berlin
+LOCATION=
+
+# Recommended: where you physically are (ISO country code and city)
+COUNTRY=
+CITY=
+
+# Recommended: home | university | mobile | cloud | vpn
+# (use the real network you are on; a VPN makes the results reflect the VPN exit, not you)
+NETWORK_TYPE=
+
+# How many measurement rounds to run (one round = 4 repeats of everything, about 2-2.5 h, about 1.6 GB). Default 1.
+ROUNDS=1
+
+# Optional: start at the first 30-min slot at or after this UTC time, so several people can run in sync.
+# Example: START_AT_UTC=2026-12-05T10:00:00Z   (leave empty to start at the next 30-min slot)
+START_AT_UTC=
+
+# Optional free-text note stored with your results
+NOTES=

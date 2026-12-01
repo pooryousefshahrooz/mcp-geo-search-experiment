@@ -1,0 +1,19 @@
+{
+ "frozen_at_utc": "2026-11-30T22:25:24.257606+00:00",
+ "n_tools": 9419,
+ "n_endpoints": 8215,
+ "n_hosts": 7931,
+ "n_queries": 30,
+ "calls_per_repeat": 282570,
+ "tool_groups": {
+  "other_domain_or_unspecified": 7301,
+  "shopping_specialized": 1651,
+  "local_specialized": 387,
+  "general_web_search": 80
+ },
+ "sha256": {
+  "targets.json": "fbe5753101a033c01a95911444bce018330d63399cf6df0ed31c5746b915e166",
+  "queries.csv": "cb7c37252aa1e5d336106cc8106f3bc75d8460fe796f1f5223bee94cabfe3e36"
+ },
+ "tool_group_note": "heuristic from tool name + plan domain; no LLM; analysis may refine"
+}
